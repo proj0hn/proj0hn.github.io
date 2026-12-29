@@ -1,0 +1,22 @@
+# _data/locales/ko-KR.yml
+
+tabs:
+  home: 홈
+  categories: 카테고리
+  tags: 태그
+  archives: 아카이브
+  about: About
+
+date_format:
+  tooltip: "%Y년 %m월 %d일 %H:%M"
+  post:
+    long: "%Y년 %m월 %d일"
+    short: "%m월 %d일"
+  archive:
+    month: "%m월"
+    day: "%m월 %d일"
+
+post:
+  read_time:
+    unit: "분"
+    prompt: "읽는 시간:"
