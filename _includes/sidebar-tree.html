@@ -2,29 +2,68 @@
 <div class="projohn-sidebar-tree">
   <div class="tree-heading">ARCHIVE TREE</div>
 
-  {% assign sorted_cats = site.categories | sort %}
-  {% if sorted_cats.size == 0 %}
-    <p class="tree-empty">아직 작성된 글이 없습니다.</p>
-  {% else %}
-    {% for category in sorted_cats %}
-      {% assign cat_name = category[0] %}
-      {% assign cat_posts = category[1] %}
-      <details class="tree-folder">
-        <summary class="tree-summary">
-          <i class="far fa-folder fa-fw me-1"></i>
-          <span class="tree-name">{{ cat_name }}</span>
-          <span class="tree-count">{{ cat_posts.size }}</span>
-        </summary>
-        <ul class="tree-list">
-          {% for post in cat_posts limit: 5 %}
-            <li>
-              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            </li>
+  {% assign top_categories = "프로젝트,스킬,도메인 지식" | split: "," %}
+
+  {% for top_cat in top_categories %}
+    {% assign top_posts = site.categories[top_cat] %}
+    {% assign sub_cats = "" | split: "" %}
+
+    {% if top_posts %}
+      {% for p in top_posts %}
+        {% if p.categories.size > 1 %}
+          {% assign sc = p.categories[1] %}
+          {% unless sub_cats contains sc %}
+            {% assign sub_cats = sub_cats | push: sc %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    <details class="tree-folder">
+      <summary class="tree-summary">
+        <i class="far fa-folder fa-fw me-1 tree-icon"></i>
+        <span class="tree-name">{{ top_cat }}</span>
+        <span class="tree-count">{{ top_posts.size | default: 0 }}</span>
+      </summary>
+
+      <div class="tree-children">
+        {% if sub_cats.size > 0 %}
+          {% for sc in sub_cats %}
+            <details class="tree-subfolder">
+              <summary class="tree-sub-summary">
+                <i class="fas fa-angle-right fa-fw me-1 tree-arrow"></i>
+                <span class="tree-name">{{ sc }}</span>
+              </summary>
+              <ul class="tree-list">
+                {% for p in top_posts %}
+                  {% if p.categories[1] == sc %}
+                    <li>
+                      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </details>
           {% endfor %}
-        </ul>
-      </details>
-    {% endfor %}
-  {% endif %}
+        {% endif %}
+
+        {% assign direct_posts = top_posts | where_exp: "p", "p.categories.size == 1" %}
+        {% if direct_posts.size > 0 %}
+          <ul class="tree-list">
+            {% for p in direct_posts %}
+              <li>
+                <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if top_posts == nil or top_posts.size == 0 %}
+          <p class="tree-empty-item">작성된 글이 없습니다.</p>
+        {% endif %}
+      </div>
+    </details>
+  {% endfor %}
 </div>
 
 <style>
@@ -44,7 +83,8 @@
   .tree-folder {
     margin-bottom: 0.35rem;
   }
-  .tree-summary {
+  .tree-summary,
+  .tree-sub-summary {
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -53,11 +93,23 @@
     border-radius: 6px;
     transition: background-color 0.15s ease;
   }
-  .tree-summary:hover {
+  .tree-summary:hover,
+  .tree-sub-summary:hover {
     background-color: var(--sidebar-hover-bg, rgba(0, 0, 0, 0.04));
   }
-  .tree-summary::-webkit-details-marker {
+  .tree-summary::-webkit-details-marker,
+  .tree-sub-summary::-webkit-details-marker {
     display: none;
+  }
+  .tree-folder[open] > .tree-summary .tree-icon::before {
+    content: "\f07c"; /* 열린 폴더 아이콘 */
+  }
+  .tree-subfolder[open] > .tree-sub-summary .tree-arrow {
+    transform: rotate(90deg);
+  }
+  .tree-arrow {
+    font-size: 0.72rem;
+    transition: transform 0.15s ease;
   }
   .tree-name {
     flex-grow: 1;
@@ -72,10 +124,16 @@
     border-radius: 10px;
     background: rgba(0, 0, 0, 0.06);
   }
+  .tree-children {
+    padding-left: 0.75rem;
+  }
+  .tree-subfolder {
+    margin: 0.15rem 0;
+  }
   .tree-list {
     list-style: none;
-    padding-left: 1.2rem;
-    margin: 0.25rem 0 0.4rem 0;
+    padding-left: 1.1rem;
+    margin: 0.2rem 0 0.35rem 0;
   }
   .tree-list li {
     margin-bottom: 0.2rem;
@@ -93,9 +151,10 @@
     opacity: 1;
     text-decoration: underline;
   }
-  .tree-empty {
-    font-size: 0.78rem;
-    opacity: 0.6;
-    margin: 0;
+  .tree-empty-item {
+    font-size: 0.76rem;
+    opacity: 0.55;
+    padding-left: 0.5rem;
+    margin: 0.2rem 0;
   }
 </style>
