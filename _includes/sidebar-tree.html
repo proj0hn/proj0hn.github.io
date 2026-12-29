@@ -1,0 +1,101 @@
+<!-- _includes/sidebar-tree.html -->
+<div class="projohn-sidebar-tree">
+  <div class="tree-heading">ARCHIVE TREE</div>
+
+  {% assign sorted_cats = site.categories | sort %}
+  {% if sorted_cats.size == 0 %}
+    <p class="tree-empty">아직 작성된 글이 없습니다.</p>
+  {% else %}
+    {% for category in sorted_cats %}
+      {% assign cat_name = category[0] %}
+      {% assign cat_posts = category[1] %}
+      <details class="tree-folder">
+        <summary class="tree-summary">
+          <i class="far fa-folder fa-fw me-1"></i>
+          <span class="tree-name">{{ cat_name }}</span>
+          <span class="tree-count">{{ cat_posts.size }}</span>
+        </summary>
+        <ul class="tree-list">
+          {% for post in cat_posts limit: 5 %}
+            <li>
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
+  {% endif %}
+</div>
+
+<style>
+  .projohn-sidebar-tree {
+    padding: 0.75rem 1.25rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    border-top: 1px solid var(--sidebar-border-color, rgba(0, 0, 0, 0.06));
+  }
+  .tree-heading {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    margin-bottom: 0.5rem;
+  }
+  .tree-folder {
+    margin-bottom: 0.35rem;
+  }
+  .tree-summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.4rem;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+  }
+  .tree-summary:hover {
+    background-color: var(--sidebar-hover-bg, rgba(0, 0, 0, 0.04));
+  }
+  .tree-summary::-webkit-details-marker {
+    display: none;
+  }
+  .tree-name {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tree-count {
+    font-size: 0.72rem;
+    opacity: 0.65;
+    padding: 0 0.35rem;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+  }
+  .tree-list {
+    list-style: none;
+    padding-left: 1.2rem;
+    margin: 0.25rem 0 0.4rem 0;
+  }
+  .tree-list li {
+    margin-bottom: 0.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tree-list a {
+    color: inherit;
+    opacity: 0.8;
+    text-decoration: none;
+    font-size: 0.8rem;
+  }
+  .tree-list a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  .tree-empty {
+    font-size: 0.78rem;
+    opacity: 0.6;
+    margin: 0;
+  }
+</style>
