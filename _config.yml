@@ -16,10 +16,10 @@ timezone: Asia/Seoul
 
 title: Projohn's Log # the main title
 
-tagline: 프로젝트 · 도메인 지식 · 최신 트렌드 아카이브
+tagline: 프로젝트 · 스킬 · 도메인 지식
 
 description: >- # used by seo meta and the atom feed
-  프로젝트 기록, 산업공학/데이터 도메인 지식, 최신 기술 트렌드를 정리하는 개인 아카이브입니다.
+  프로젝트 기록, 기획/데이터 스킬, 도메인 지식을 정리하는 개인 아카이브입니다.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
