@@ -1,6 +1,5 @@
 ---
 title: "0. 나만의 취업 준비 에이전트 만들기(Project BRIX)"
-date: 2026-12-29 21:46:00 +0900
 categories: [프로젝트, BRIX]
 tags: []
 pin: true
