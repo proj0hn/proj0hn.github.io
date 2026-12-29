@@ -13,7 +13,7 @@ mermaid: true
 
 ## 1. What is BRIX?
 
-BRIX 의 각 알파벳은 **Business**(기업), **Role**(직무), **Industry**(산업), **Experience**(경험) 을 의미합니다.
+BRIX 의 각 알파벳은 **Business**(기업), **Role**(직무), **Industry**(산업), **eXperience**(경험) 을 의미합니다.
 
 즉, 채용 공고를 기반으로 기업/직무/산업 분석을 수행한 뒤, 이를 사용자의 경험과 매핑해 취업 준비를 돕는 에이전트입니다.
 
