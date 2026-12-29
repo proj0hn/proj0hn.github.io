@@ -1,0 +1,48 @@
+---
+---
+
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ===== Projohn's Log 컴팩트 커스텀 스타일 ===== */
+
+/* 1. 홈 글 목록 카드 컴팩트화 */
+#post-list .card-wrapper {
+  margin-bottom: 0.75rem !important;
+  border-radius: 10px;
+}
+
+#post-list .card-body {
+  padding: 1rem 1.25rem !important;
+}
+
+#post-list .card-title {
+  font-size: 1.15rem !important;
+  font-weight: 700;
+  margin-bottom: 0.35rem !important;
+}
+
+#post-list .card-text p {
+  font-size: 0.9rem !important;
+  line-height: 1.45;
+  margin-bottom: 0.45rem !important;
+  color: #55606e;
+}
+
+#post-list .post-meta {
+  font-size: 0.8rem !important;
+}
+
+/* 2. 아바타 3색 포인트 컬러 (민트 · 블루 · 옐로우 톤) */
+:root {
+  --projohn-mint: #56c596;
+  --projohn-blue: #6bb5e8;
+  --projohn-yellow: #f5cf6b;
+}
+
+#sidebar .nav-item.active .nav-link {
+  border-left: 3px solid var(--projohn-mint);
+}
