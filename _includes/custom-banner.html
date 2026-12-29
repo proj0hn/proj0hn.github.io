@@ -1,0 +1,28 @@
+<!-- _includes/custom-banner.html -->
+<div class="projohn-banner-wrapper">
+  <img
+    src="{{ '/assets/img/banner.png' | relative_url }}"
+    alt="Projohn's Log Banner"
+    class="projohn-banner-img"
+  >
+</div>
+
+<style>
+  .projohn-banner-wrapper {
+    width: 100%;
+    height: clamp(140px, 22vw, 240px); /* 모바일 140px ~ 데스크톱 최대 240px 유연 대응 */
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background-color: #f8faf9;
+  }
+
+  .projohn-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 65%; /* 중앙 노트북·벤다이어그램·화분 영역 우선 노출 */
+    display: block;
+  }
+</style>
