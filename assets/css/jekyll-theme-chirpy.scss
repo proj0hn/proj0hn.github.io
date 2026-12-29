@@ -1,6 +1,10 @@
 ---
 ---
 
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
 @use 'main
 {%- if jekyll.environment == 'production' -%}
   .bundle
@@ -30,6 +34,11 @@
   line-height: 1.45;
   margin-bottom: 0.45rem !important;
   color: #55606e;
+}
+
+/* 다크 모드에서는 위 회색이 배경에 묻히므로 테마 색을 사용 */
+:root[data-bs-theme='dark'] #post-list .card-text p {
+  color: var(--text-muted-color);
 }
 
 #post-list .post-meta {
