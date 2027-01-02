@@ -3,7 +3,7 @@ title: "Projohn's Log 시작하기: Chirpy 장점과 마크다운 기능 총정�
 date: 2026-12-29 15:00:00 +0900
 categories: [프로젝트, Setup]
 tags: [github-pages, chirpy, markdown, guide]
-pin: true
+pin: false
 math: true
 mermaid: true
 ---
