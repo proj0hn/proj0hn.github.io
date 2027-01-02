@@ -165,77 +165,77 @@ Phase 4 까지는 정해 둔 가짜 답을 사용합니다. 화면과 검사가 
 
 폴더를 고르면 하위 폴더까지 목록으로 나옵니다. `.venv` 처럼 도구가 만든 폴더는 접혀 있고 "모두 고르기"에서도 빠집니다. `hwp` 같은 옛 형식은 고를 수 없는 이유를 알려줍니다.
 
-![파일 고르기 화면](/assets/img/brix/003/brix-drafts-select.png){: .shadow w="1100" h="1328" }
+![파일 고르기 화면](/assets/img/brix/brix-drafts-select.png){: .shadow w="1100" h="1328" }
 _파일 고르기: 폴더를 펼쳐 필요한 파일만 고릅니다_
 
 #### 2) 보내기 전 확인
 
 보낼 글 전체와 받는 곳, 보내는 이유가 한 화면에 나옵니다. `분석.py` 에 넣어 둔 가짜 비밀번호와 API 키는 `[가림]` 으로 바뀌었습니다.
 
-![보내기 전 확인 화면](/assets/img/brix/003/brix-drafts-consent.png){: .shadow w="1100" h="2123" }
+![보내기 전 확인 화면](/assets/img/brix/brix-drafts-consent.png){: .shadow w="1100" h="2123" }
 _보내기 전 확인: 동의해야만 글이 복사됩니다_
 
 읽지 못한 파일은 이유와 할 일을 알려주고 나머지 파일로 계속 진행합니다.
 
-![보낼 내용에서 빠진 파일 화면](/assets/img/brix/003/brix-drafts-problems.png){: .shadow w="1100" h="201" }
+![보낼 내용에서 빠진 파일 화면](/assets/img/brix/brix-drafts-problems.png){: .shadow w="1100" h="201" }
 _빠진 파일: 002 의 엑셀 파일은 엑셀 가져오기로 안내합니다_
 
 #### 3) 답 붙여넣기
 
 동의하면 claude.ai 에 붙여넣는 순서가 나옵니다. 받은 답은 아래 칸에 붙여넣습니다.
 
-![답 붙여넣기 화면](/assets/img/brix/003/brix-drafts-paste.png){: .shadow w="1100" h="884" }
+![답 붙여넣기 화면](/assets/img/brix/brix-drafts-paste.png){: .shadow w="1100" h="884" }
 _답 붙여넣기: 앱은 외부로 연결하지 않습니다_
 
 #### 4) 초안 확인
 
 항목마다 근거가 된 파일 이름과 원문 문장이 나옵니다. 자료에 없는 Target 은 `[입력 필요]` 로 비워 두고 질문을 보여줍니다.
 
-![근거가 붙은 초안 화면](/assets/img/brix/003/brix-drafts-evidence.png){: .shadow w="1100" h="1598" }
+![근거가 붙은 초안 화면](/assets/img/brix/brix-drafts-evidence.png){: .shadow w="1100" h="1598" }
 _근거가 붙은 초안: 원문과 비교하며 고칠 수 있습니다_
 
 팀이 한 일처럼 애매한 항목은 빨간 테두리로 나옵니다. 고치거나, 맞다고 하거나, 비워야 저장할 수 있습니다.
 
-![확인이 필요한 항목 화면](/assets/img/brix/003/brix-drafts-unsure.png){: .shadow w="1100" h="1623" }
+![확인이 필요한 항목 화면](/assets/img/brix/brix-drafts-unsure.png){: .shadow w="1100" h="1623" }
 _확인 필요: 팀이 올린 영상을 내가 한 일로 바꾸지 않습니다_
 
 두 파일에 같은 활동 이름이 있으면 하나로 합치고 이유를 보여줍니다.
 
-![합친 초안 화면](/assets/img/brix/003/brix-drafts-merged.png){: .shadow w="1100" h="752" }
+![합친 초안 화면](/assets/img/brix/brix-drafts-merged.png){: .shadow w="1100" h="752" }
 _합친 초안: 두 파일의 원문이 모두 근거로 남습니다_
 
 같은 경험인지 확실하지 않으면 나눈 채 알려줍니다. 맞다고 생각하면 직접 골라 합칩니다.
 
-![같은 경험일 수 있음 화면](/assets/img/brix/003/brix-drafts-join.png){: .shadow w="1100" h="321" }
+![같은 경험일 수 있음 화면](/assets/img/brix/brix-drafts-join.png){: .shadow w="1100" h="321" }
 _같은 경험일 수 있음: 화면을 보여주려고 만든 가짜 답입니다_
 
 #### 5) 저장
 
 고른 초안만 새로 저장합니다.
 
-![저장 결과 화면](/assets/img/brix/003/brix-drafts-saved.png){: .shadow w="1100" h="447" }
+![저장 결과 화면](/assets/img/brix/brix-drafts-saved.png){: .shadow w="1100" h="447" }
 _저장 결과: 초안 9개 중 고른 2개만 저장했습니다_
 
 같은 파일로 초안을 다시 만들면 이미 저장한 경험과 무엇이 같은지 알려줍니다.
 
-![겹칠 수 있음 화면](/assets/img/brix/003/brix-drafts-overlap.png){: .shadow w="1100" h="561" }
+![겹칠 수 있음 화면](/assets/img/brix/brix-drafts-overlap.png){: .shadow w="1100" h="561" }
 _겹칠 수 있음: 저장해도 기존 경험은 바뀌지 않습니다_
 
 #### 6) 이미지 읽기
 
 문서 속 이미지는 보내기 전 확인에서 하나씩 보고 뺄 수 있습니다.
 
-![이미지 확인 화면](/assets/img/brix/003/brix-drafts-images.png){: .shadow w="1100" h="922" }
+![이미지 확인 화면](/assets/img/brix/brix-drafts-images.png){: .shadow w="1100" h="922" }
 _이미지 확인: 이미지마다 번호와 빼기 버튼이 있습니다_
 
 사람 그림을 빼고 동의하면 남은 이미지 2장에만 복사 버튼이 생깁니다.
 
-![이미지 복사 화면](/assets/img/brix/003/brix-drafts-copy.png){: .shadow w="1100" h="592" }
+![이미지 복사 화면](/assets/img/brix/brix-drafts-copy.png){: .shadow w="1100" h="592" }
 _이미지 붙여넣기: 글을 먼저 붙여넣고 이미지를 하나씩 더합니다_
 
 도표에서 읽은 12분과 7분은 그 도표가 근거로 나옵니다. 제안 덕분에 줄어든 것인지는 자료에 없어서 확인이 필요하다고 표시했습니다.
 
-![이미지 근거 화면](/assets/img/brix/003/brix-drafts-image-evidence.png){: .shadow w="1100" h="635" }
+![이미지 근거 화면](/assets/img/brix/brix-drafts-image-evidence.png){: .shadow w="1100" h="635" }
 _이미지 근거: 숫자가 맞는지 도표와 바로 비교합니다_
 
 ---
@@ -319,7 +319,7 @@ AI 가 틀리기 쉬운 상황을 파일 하나에 하나씩 넣고 정답표에
 
 AI 가 내용을 지어낸 경우도 확인했습니다. 06 의 답에 "재료 폐기가 30% 줄었다"를 일부러 넣었더니 앱이 원문에서 근거를 찾지 못해 Result 를 비웠습니다.
 
-![지어낸 내용을 비운 화면](/assets/img/brix/003/brix-drafts-invented.png){: .shadow w="1100" h="172" }
+![지어낸 내용을 비운 화면](/assets/img/brix/brix-drafts-invented.png){: .shadow w="1100" h="172" }
 _지어낸 내용: 근거가 없으면 비우고 이유를 알려줍니다_
 
 ### 라. 이미지와 한도 테스트
@@ -332,12 +332,12 @@ _지어낸 내용: 근거가 없으면 비우고 이유를 알려줍니다_
 | 97,085자를 한 번에 붙여넣기 | 앞, 가운데, 끝에 넣은 행동이 모두 나옴 |
 | 한도를 넘는 글 | 2,085자가 넘었다고 알리고 동의 버튼을 막음 |
 
-![한도를 넘은 화면](/assets/img/brix/003/brix-drafts-limit.png){: .shadow w="1100" h="553" }
+![한도를 넘은 화면](/assets/img/brix/brix-drafts-limit.png){: .shadow w="1100" h="553" }
 _한도 초과: 글을 자르지 않고 파일을 빼도록 안내합니다_
 
 흐린 캡처는 내용을 추측하지 않고 읽지 못한 이유를 보여줍니다.
 
-![읽지 못한 이미지 화면](/assets/img/brix/003/brix-drafts-unread.png){: .shadow w="1100" h="371" }
+![읽지 못한 이미지 화면](/assets/img/brix/brix-drafts-unread.png){: .shadow w="1100" h="371" }
 _읽지 못한 이미지: 화면을 보여주려고 만든 가짜 답입니다_
 
 ### 마. 실제 내 폴더로 테스트
